@@ -13,4 +13,4 @@ java \
   -status /var/log/tt/status.json \
   -sessions /var/log/tt/sessions \
   -database database.json \
-  -p 9005
+  -port 9005
