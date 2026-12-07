@@ -1,0 +1,6 @@
+#!/bin/sh
+
+echo "Installing the latest Tandem Tales PHP library from GitHub..."
+git clone https://github.com/sgware/tt-web.git /tmp/tt-web
+cp -f /tmp/tt-web/root/var/www/tt/tt.php /var/www/tt/tt.php
+rm -rf /tmp/tt-web
