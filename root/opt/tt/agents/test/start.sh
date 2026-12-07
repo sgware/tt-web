@@ -1,6 +1,6 @@
 #!/bin/sh
 
-echo "Starting Tandem Tales Test agent in a separate screen..."
+echo "Starting Tandem Tales Test Agent in a separate screen..."
 
 # Create a new screen session named 'tta-test' if one does not exist.
 screen -ls | grep -q "tta-test" || screen -dmS "tta-test"

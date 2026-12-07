@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Count the number to times we have checked if the server is running.
+# Count the number of times we have checked if the server is running.
 ATTEMPTS=0
 
 # Loop at most 10 times.

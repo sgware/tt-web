@@ -115,7 +115,7 @@ function since(int $start): string {
 /**
  * Reads a JSON file, parses its contents, and returns it as an object. This
  * method acquires a read lock on the file, so it is safe to use even if other
- * processes read and write to the same file. If the file does not exsit, an
+ * processes read and write to the same file. If the file does not exist, an
  * empty JSON object is returned.
  */
 function safe_read_json_file(string $file): mixed {
@@ -181,7 +181,7 @@ function read_session(string $id): mixed {
  * it as a JSON object. If the optional $role argument is set to 'PLAYER' or
  * 'GAME_MASTER' the metadata will include information relative to that role.
  * This method throws an exception if the requested session does not exist or if
- * the $role argument is set of an invalid value.
+ * the $role argument is set to an invalid value.
  * 
  * The session metadata always includes:
  * 'id': The ID of the session.
@@ -204,7 +204,7 @@ function read_session_metadata(string $id, ?string $role = null): mixed {
 	// Session ID
 	$meta['id'] = $id;
 	// Tandem Tales Version
-	$mega['version'] = $session['version'];
+	$meta['version'] = $session['version'];
 	// World
 	$meta['world'] = array();
 	$meta['world']['name'] = $session['world']['name'];
@@ -223,7 +223,7 @@ function read_session_metadata(string $id, ?string $role = null): mixed {
 	if($role != null) {
 		$role = strtoupper($role);
 		if($role != 'PLAYER' and $role != 'GAME_MASTER')
-			throw new InvalidArgumentException('The role \"' + $role + '" was not recognized.');
+			throw new InvalidArgumentException('The role \"' . $role . '" was not recognized.');
 		$meta['role'] = $role;
 		if($role == 'PLAYER')
 			$meta['partner'] = $meta['gm'];
@@ -263,7 +263,7 @@ function read_session_metadata(string $id, ?string $role = null): mixed {
 }
 
 /**
- * Converts an array of session summary meta-data objects into an HTML table
+ * Converts an array of session summary metadata objects into an HTML table
  * that summarizes the important information about each session.
  */
 function summarize_sessions($sessions) {
@@ -304,7 +304,7 @@ abstract class Dynamic implements \JsonSerializable {
 	private array $data;
 	
 	/**
-	 * Creates a dynamic objects from a file URL. If the provided URL does not
+	 * Creates a dynamic object from a file URL. If the provided URL does not
 	 * exist, the object will have no key/value pairs.
 	 */
 	public function __construct(string $file) {
@@ -356,7 +356,7 @@ abstract class Dynamic implements \JsonSerializable {
 	}
 	
 	/**
-	 * This magic setter creaes a new key/value pair or sets an existing key to
+	 * This magic setter creates a new key/value pair or sets an existing key to
 	 * the given value.
 	 */
 	public function __set(string $name, mixed $value): void {
@@ -366,7 +366,7 @@ abstract class Dynamic implements \JsonSerializable {
 
 /**
  * Each Tandem Tales study stores a global object in its directory to store
- * study-wide information, such as the number of members in the story's groups.
+ * study-wide information, such as the number of members in the study's groups.
  */
 class Study extends Dynamic {
 	
@@ -385,7 +385,7 @@ class Study extends Dynamic {
 	}
 	
 	/**
-	 * Finds or creates the global study objects for a given study ID. This method
+	 * Finds or creates the global study object for a given study ID. This method
 	 * throws an exception if the study log directory does not contain a directory
 	 * with the given name.
 	 */
@@ -414,7 +414,7 @@ class Study extends Dynamic {
 	public function distribute($user, string ...$groups): string {
 		if(count($groups) < 1)
 			throw new InvalidArgumentException('At least one group must be provided.');
-		# Create the stury group array if it does not exist.
+		# Create the study group array if it does not exist.
 		if($this->groups == null)
 			$this->groups = array();
 		# Find the name and size of the smallest group.
@@ -446,8 +446,8 @@ class Study extends Dynamic {
 }
 
 /**
- * Each user in a Tandem Tales study stores record of its sessions and any data
- * collected by the study.
+ * Each user in a Tandem Tales study stores a record of its sessions and any
+ * data collected by the study.
  */
 class User extends Dynamic {
 	
@@ -455,8 +455,8 @@ class User extends Dynamic {
 	 * Reads a study user's record object from file or creates a new one. At a
 	 * minimum, a user object has two keys:
 	 * 'id': A system name for this user unique to this study (but not necessarily
-	 *   globally unique), which is typically a random alpha-numberic string.
-	 * 'sessions': An array of the sessions this user that completed as part of
+	 *   globally unique), which is typically a random alphanumeric string.
+	 * 'sessions': An array of the sessions that this user completed as part of
 	 *   its study.
 	 */
 	public function __construct(string $file) {

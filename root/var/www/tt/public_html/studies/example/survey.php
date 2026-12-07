@@ -11,7 +11,7 @@
 			<form action="/studies/example/index.php" method="GET">
 				<input type="hidden" name="user" value="<?php echo($user->id); ?>">
 				<fieldset>
-					<legend>I enjoyed the game of The Crown that I jusy played.</legend>
+					<legend>I enjoyed the game of The Crown that I just played.</legend>
 					<label for="enjoyment-sd">
 						<input type="radio" id="enjoyment-sd" name="enjoyment" value="strongly-disagree" />
 						Strongly disagree

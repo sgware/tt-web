@@ -35,7 +35,7 @@
 			</div>
 			<div class="<?php echo($steps[4]['status']); ?>">
 				<h2>You are finished!</h2>
-				<p>Thank you for participating in this study. The choices you made and questions you answered have been recorded, but we do not record your name, email address, or other identifying information. Please see out <a href="/consent.php">consent page</a> for all the details.</p>
+				<p>Thank you for participating in this study. The choices you made and questions you answered have been recorded, but we do not record your name, email address, or other identifying information. Please see our <a href="/consent.php">consent page</a> for all the details.</p>
 				<?php echo(summarize_sessions($user->sessions)); ?>
 				<p>Total time played: <?php echo(duration($user->getDuration())); ?></p>
 				<blockquote>

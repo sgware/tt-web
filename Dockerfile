@@ -16,7 +16,7 @@ FROM ubuntu:26.04
 # Tandem Tales server. This volume can be mapped to a host directory if the user
 # wants to provide their own keys. If not, it will be mounted as an anonymous
 # volume and self-signed keys will be generated at startup. An anonymous volume
-# persists when the containers restarts but not when it is rebuilt.
+# persists when the container restarts but not when it is rebuilt.
 VOLUME /etc/tt/certs
 
 #-------------------------------------------------------------------------------

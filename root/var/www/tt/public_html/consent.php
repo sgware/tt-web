@@ -54,7 +54,7 @@
 			<h4 id="are-there-any-other-risks">Are there any other risks?</h4>
 			<p>You or your partner might make choices that cause the story to take a long time. For example, if you walk around in circles many times, the story could take a long time to finish.</p>
 			<p>Stories are designed to always have an ending, but in rare cases it may be possible for you to find a mistake in the story that prevents it from ending.</p>
-			<h4 id="are-there-any-benefits">Are there benefits?</h4>
+			<h4 id="are-there-any-benefits">Are there any benefits?</h4>
 			<p>We hope you find these interactive stories fun, but there are no other direct benefits to you.</p>
 			<p>Each time you play you are contributing valuable data to scientific research about how people play games and how to design interactive stories.</p>
 			<h4 id="will-i-be-paid-for-my-participation">Will I be paid for my participation?</h4>

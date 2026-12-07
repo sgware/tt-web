@@ -6,7 +6,7 @@
 # Set the agent's password.
 export password="test"
 
-# Run the Tandem Tales Test Agent
+# Run the Tandem Tales Test Agent.
 echo "Starting Tandem Tales Test agent..."
 java \
   -Djavax.net.ssl.trustStore="/etc/tt/certs/tt-truststore.p12" \
